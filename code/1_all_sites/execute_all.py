@@ -1,7 +1,7 @@
 import papermill as pm
 
 # Define the path of the notebook and output directory
-input_notebook = 'b_class_pytorch.ipynb'
+input_notebook = 'b_class_pytorch_all.ipynb'
 
 # List of parameter values you want to run the notebook with
 region_values = ['1_Tabarca', '2_Fraile', '3_Alicante', '4_Virgen']
@@ -21,5 +21,5 @@ for modelname in modelnames:
                 pm.execute_notebook(
                     input_notebook,
                     output_notebook,
-                    parameters={'base_dir': region, 'patch_size': patch_size, 'stride': stride, 'modelname':modelname}
+                    parameters={'base_dirs_train': [region,], 'base_dirs_test':[region,] , 'patch_size': patch_size, 'stride': stride, 'modelname':modelname}
                 )
