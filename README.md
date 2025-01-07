@@ -9,5 +9,6 @@ pip install -r requirements.txt
 
 Execute all the experiments using:
 ```python
-python execute_all.py
+cd 2_code
+python execute.py
 ```
