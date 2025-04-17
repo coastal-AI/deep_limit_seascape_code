@@ -9,6 +9,7 @@ modelnames = ['resnet']
 patch_sizes = [60]
 strides_training = [5]
 stride_testing = 5
+training_prefix = 'general_model_v3'
 
 for modelname in modelnames:
     for patch_size in patch_sizes:
@@ -21,5 +22,5 @@ for modelname in modelnames:
             pm.execute_notebook(
                 input_notebook,
                 output_notebook,
-                parameters={'base_dirs_train': region_values, 'base_dirs_test':region_values , 'patch_size': patch_size, 'stride_training':stride_training,'stride_testing': stride_testing, 'modelname':modelname}
+                parameters={'training_prefix':training_prefix,'base_dirs_train': region_values, 'base_dirs_test':region_values , 'patch_size': patch_size, 'stride_training':stride_training,'stride_testing': stride_testing, 'modelname':modelname}
             )
