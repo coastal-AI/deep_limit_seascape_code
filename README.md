@@ -10,7 +10,10 @@ pip install -r requirements.txt
 Execute all the experiments using:
 ```python
 cd 2_code
-python execute.py
+python 3_execute_all.py
+or
+python 4_execute_loo.py
+
 ```
 
 ## How the code works
