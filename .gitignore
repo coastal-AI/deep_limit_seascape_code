@@ -1,6 +1,7 @@
 *_data
 *_plots
 *_results
+*_old
 *.pdf
 .ipynb_checkpoints
 .venv
@@ -8,6 +9,3 @@
 output
 outputold
 *.pth
-0_old
-1_data
-3_results
