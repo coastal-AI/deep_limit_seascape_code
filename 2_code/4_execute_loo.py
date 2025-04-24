@@ -1,7 +1,7 @@
 import papermill as pm
 
 # Define the path of the notebook and output directory
-input_notebook = 'b_class_pytorch_all.ipynb'
+input_notebook = '2_class_pytorch.ipynb'
 
 # List of parameter values you want to run the notebook with
 regions = ['20230329_FRAILE_AUV','20231017_TABARCA_AUV','20231018_ALICANTE_AUV','20231031_VIRGEN_AUV']

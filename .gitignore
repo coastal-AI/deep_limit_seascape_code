@@ -1,6 +1,7 @@
 *_data
 *_plots
-*_results
+3_results/*.pth
+3_results/*.tif
 *_old
 *.pdf
 .ipynb_checkpoints
