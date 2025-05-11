@@ -11,3 +11,4 @@ output
 outputold
 *.pth
 *.png
+output_notebook_general_ps60_str5_sts5_resnet_modified_fer.ipynb
