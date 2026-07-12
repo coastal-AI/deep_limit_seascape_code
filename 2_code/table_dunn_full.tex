@@ -1,0 +1,34 @@
+%Supplementary table — full pairwise patch-level comparisons
+\begin{table*}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Full pairwise comparisons of patch-level landscape metrics among the four study sites. Comparisons are grouped by whether the two sites differ in deep-limit type, anthropogenic pressure status, or both. Each row reports the Bonferroni-adjusted Dunn's post-hoc \textit{p}-value (following a Kruskal--Wallis test per metric), a significance flag, and the rank-biserial correlation ($r$) as a descriptive effect size. $r$ is computed as control-versus-impacted, so positive values indicate higher metric values at the control site and negative values higher values at the impacted site; $|r|$ is interpreted as small ($\geq$0.1), medium ($\geq$0.3), or large ($\geq$0.5). Because patches within a site are spatially non-independent, \textit{p}-values reflect the magnitude and consistency of differences rather than strict probabilities; effect-size magnitude is the primary basis for interpretation. Significance flags: *** \textit{p} < 0.001; ** \textit{p} < 0.01; * \textit{p} < 0.05; ns, not significant.}
+\label{tab:dunn_posthoc}
+\begin{tabular}{l l l l c c c}
+\toprule
+\textbf{Site comparison} & \textbf{Control} & \textbf{Impacted} & \textbf{Metric} & \textbf{\textit{p}-value} & \textbf{Sig.} & \textbf{$r$} \\
+\midrule
+  \multirow{6}{*}{\textbf{\shortstack[l]{Same limit type\\different pressure}}} & VI\_SHARP\_C & FR\_SHARP\_I & Area & $1.4\times10^{-3}$ & ** & $-0.27$ (small) \\
+   & TA\_SHADED\_C & AL\_SHADED\_I & Area & $0.032$ & * & $-0.16$ (small) \\
+   & TA\_SHADED\_C & AL\_SHADED\_I & ENN & $2.7\times10^{-6}$ & *** & $+0.30$ (medium) \\
+   & VI\_SHARP\_C & FR\_SHARP\_I & ENN & $0.017$ & * & $-0.21$ (small) \\
+   & VI\_SHARP\_C & FR\_SHARP\_I & Perimeter--area ratio & $1.4\times10^{-3}$ & ** & $+0.29$ (small) \\
+   & TA\_SHADED\_C & AL\_SHADED\_I & Perimeter--area ratio & $0.014$ & * & $+0.17$ (small) \\
+  \midrule
+  \multirow{6}{*}{\textbf{\shortstack[l]{Same pressure status\\different limit type}}} & VI\_SHARP\_C & TA\_SHADED\_C & Area & $3.0\times10^{-3}$ & ** & $-0.23$ (small) \\
+   & FR\_SHARP\_I & AL\_SHADED\_I & Area & $0.113$ & ns & $-0.14$ (small) \\
+   & VI\_SHARP\_C & TA\_SHADED\_C & ENN & $1.7\times10^{-17}$ & *** & $-0.55$ (large) \\
+   & FR\_SHARP\_I & AL\_SHADED\_I & ENN & $0.619$ & ns & $-0.10$ (small) \\
+   & VI\_SHARP\_C & TA\_SHADED\_C & Perimeter--area ratio & $1.1\times10^{-3}$ & ** & $+0.25$ (small) \\
+   & FR\_SHARP\_I & AL\_SHADED\_I & Perimeter--area ratio & $0.024$ & * & $+0.18$ (small) \\
+  \midrule
+  \multirow{6}{*}{\textbf{\shortstack[l]{Different limit type\\and pressure}}} & VI\_SHARP\_C & AL\_SHADED\_I & Area & $4.5\times10^{-9}$ & *** & $-0.38$ (medium) \\
+   & TA\_SHADED\_C & FR\_SHARP\_I & Area & $1.000$ & ns & $-0.02$ (negligible) \\
+   & TA\_SHADED\_C & FR\_SHARP\_I & ENN & $7.3\times10^{-9}$ & *** & $+0.38$ (medium) \\
+   & VI\_SHARP\_C & AL\_SHADED\_I & ENN & $1.2\times10^{-5}$ & *** & $-0.32$ (medium) \\
+   & VI\_SHARP\_C & AL\_SHADED\_I & Perimeter--area ratio & $1.6\times10^{-10}$ & *** & $+0.40$ (medium) \\
+   & TA\_SHADED\_C & FR\_SHARP\_I & Perimeter--area ratio & $1.000$ & ns & $+0.00$ (negligible) \\
+  \bottomrule
+\end{tabular}
+\end{table*}
