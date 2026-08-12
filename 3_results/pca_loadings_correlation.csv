@@ -1,0 +1,7 @@
+,PC1,PC2,PC3,PC4
+area_md,-0.841,-0.54,-0.033,0.211
+perimeter_area_ratio_md,0.843,0.489,0.222,-0.025
+euclidean_nearest_neighbor_md,-0.695,0.716,-0.063,0.022
+proportion_of_landscape,0.823,-0.566,0.056,-0.073
+largest_patch_index,0.963,-0.242,-0.116,-0.301
+number_of_patches,-0.907,-0.363,0.213,0.443
