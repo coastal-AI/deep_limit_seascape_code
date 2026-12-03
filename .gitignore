@@ -1,14 +1,12 @@
-*_data
-*_plots
-3_results/*.pth
-3_results/*.tif
-*_old
-*.pdf
+# Archived on Zenodo, not in Git
+1_data/
+3_models/
+5_maps/
+
+# Kept locally only
+0_old/
+
+# System and tool files
+.DS_Store
 .ipynb_checkpoints
 .venv
-.DS_Store
-output
-outputold
-*.pth
-*.png
-output_notebook_general_ps60_str5_sts5_resnet_modified_fer.ipynb
