@@ -11,7 +11,7 @@ maps_dir = '../5_maps'
 tables_dir = '../6_tables'
 figures_dir = '../7_figures'
 
-# Sites (geodatabase IDs, as in the file names), in the paper's order
+# Sites (geodatabase IDs)
 sites = [
     '20231018_ALICANTE_AUV',
     '20231017_TABARCA_AUV',
@@ -59,7 +59,7 @@ seagrapi_map = {
     '20230329_FRAILE_AUV': 1
 }
 
-# Posidonia oceanica Status Index
+# Posidonia Oceanica Status Index
 posi_map = {
     '20231018_ALICANTE_AUV': 0.4,
     '20231017_TABARCA_AUV': 0.85,
