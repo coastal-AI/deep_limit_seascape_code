@@ -1,0 +1,86 @@
+"""
+Shared settings for the SDL-CNN notebooks.
+Load at the top of each notebook with: from utils import *
+"""
+
+# Folders (relative to 2_code, where the notebooks are run)
+data_dir = '../1_data'
+models_dir = '../3_models'
+runs_dir = '../4_runs'
+maps_dir = '../5_maps'
+tables_dir = '../6_tables'
+figures_dir = '../7_figures'
+
+# Sites (geodatabase IDs, as in the file names), in the paper's order
+sites = [
+    '20231018_ALICANTE_AUV',
+    '20231017_TABARCA_AUV',
+    '20231031_VIRGEN_AUV',
+    '20230329_FRAILE_AUV'
+]
+
+# Site ID used in the paper (tables and figures)
+site_id_map = {
+    '20231018_ALICANTE_AUV': 'AL_SHADED_I',
+    '20231017_TABARCA_AUV': 'TA_SHADED_C',
+    '20231031_VIRGEN_AUV': 'VI_SHARP_C',
+    '20230329_FRAILE_AUV': 'FR_SHARP_I'
+}
+
+# Deep-limit type
+limit_map = {
+    '20231018_ALICANTE_AUV': 'SHADED',
+    '20231017_TABARCA_AUV': 'SHADED',
+    '20231031_VIRGEN_AUV': 'SHARP',
+    '20230329_FRAILE_AUV': 'SHARP'
+}
+
+# Pressure status: C = control, I = impacted
+impact_control_map = {
+    '20231018_ALICANTE_AUV': 'I',
+    '20231017_TABARCA_AUV': 'C',
+    '20231031_VIRGEN_AUV': 'C',
+    '20230329_FRAILE_AUV': 'I'
+}
+
+# Depth of the limit (m)
+depth_map = {
+    '20231018_ALICANTE_AUV': 22,
+    '20231017_TABARCA_AUV': 27,
+    '20231031_VIRGEN_AUV': 20,
+    '20230329_FRAILE_AUV': 24
+}
+
+# Seagrass Accumulated Pressure Index
+seagrapi_map = {
+    '20231018_ALICANTE_AUV': 5,
+    '20231017_TABARCA_AUV': 0,
+    '20231031_VIRGEN_AUV': 0,
+    '20230329_FRAILE_AUV': 1
+}
+
+# Posidonia oceanica Status Index
+posi_map = {
+    '20231018_ALICANTE_AUV': 0.4,
+    '20231017_TABARCA_AUV': 0.85,
+    '20231031_VIRGEN_AUV': 1,
+    '20230329_FRAILE_AUV': 0.73
+}
+
+# Class codes in the maps (as written by the model)
+other = 0
+posidonia = 1
+nodata = 255
+
+# Map colours: other, Posidonia (no data is left transparent)
+map_colors = ['yellow', 'green']
+
+# Pressure status colours (Okabe-Ito palette, colour-blind safe)
+impact_control_colors = {'C': '#009E73', 'I': '#D55E00'}
+
+# Limit type: markers (PCA) and hatches (bar plots)
+limit_markers = {'SHADED': 'o', 'SHARP': 'D'}
+limit_hatches = {'SHADED': '...', 'SHARP': '///'}
+
+# Supplementary variables in the PCA
+supplementary_colors = {'Depth': '#0072B2', 'SEAGRAPI': '#E69F00', 'POSI': '#CC79A7'}
