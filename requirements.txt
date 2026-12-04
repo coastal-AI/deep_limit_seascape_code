@@ -117,6 +117,7 @@ py==1.11.0
 pyarrow==17.0.0
 pycparser==2.22
 Pygments==2.18.0
+pygrts @ git+https://github.com/jgrss/pygrts@421404851109c669bc101f573fec9f730fd6a3bd
 pyogrio==0.10.0
 pyparsing==3.2.0
 pyproj==3.4.1
