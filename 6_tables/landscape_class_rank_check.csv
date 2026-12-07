@@ -1,0 +1,75 @@
+level,metric,selected,rank_AL_SHADED_I,rank_TA_SHADED_C,rank_VI_SHARP_C,rank_FR_SHARP_I,closest_selected,abs_rho
+class,total_area,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,proportion_of_landscape,True,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / largest_patch_index,1.0
+class,largest_patch_index,True,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape,1.0
+class,effective_mesh_size,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,area_mn,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,area_am,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,area_md,True,4.0,2.0,1.0,3.0,shape_index_md / number_of_patches,0.8
+class,area_ra,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,area_sd,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,area_cv,False,1.0,2.0,3.0,4.0,number_of_patches,0.8
+class,number_of_patches,True,4.0,3.0,1.0,2.0,area_md / euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+class,patch_density,False,4.0,3.0,1.0,2.0,number_of_patches,1.0
+class,total_edge,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,edge_density,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,landscape_shape_index,False,2.0,1.0,3.0,4.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+class,perimeter_mn,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,perimeter_am,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,perimeter_md,False,4.0,2.0,1.0,3.0,area_md,1.0
+class,perimeter_ra,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,perimeter_sd,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,perimeter_cv,False,2.0,1.0,3.0,4.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+class,perimeter_area_ratio_mn,False,1.0,3.0,4.0,2.0,area_md,1.0
+class,perimeter_area_ratio_am,False,3.0,4.0,1.0,2.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,perimeter_area_ratio_md,False,1.0,3.0,4.0,2.0,area_md,1.0
+class,perimeter_area_ratio_ra,False,2.0,3.0,4.0,1.0,area_md,0.8
+class,perimeter_area_ratio_sd,False,2.0,3.0,4.0,1.0,area_md,0.8
+class,perimeter_area_ratio_cv,False,4.0,2.0,3.0,1.0,shape_index_md / number_of_patches,0.4
+class,shape_index_mn,False,4.0,1.0,2.0,3.0,shape_index_md,1.0
+class,shape_index_am,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,shape_index_md,True,4.0,1.0,2.0,3.0,area_md,0.8
+class,shape_index_ra,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,shape_index_sd,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,shape_index_cv,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,fractal_dimension_mn,False,3.0,1.0,4.0,2.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+class,fractal_dimension_am,False,3.0,1.0,4.0,2.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+class,fractal_dimension_md,False,2.0,3.0,4.0,1.0,area_md,0.8
+class,fractal_dimension_ra,False,2.0,4.0,1.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+class,fractal_dimension_sd,False,2.0,4.0,1.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+class,fractal_dimension_cv,False,3.0,1.0,2.0,4.0,shape_index_md,0.8
+class,total_core_area,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,core_area_proportion_of_landscape,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,number_of_disjunct_core_areas,False,3.0,1.0,2.0,4.0,shape_index_md,0.8
+class,core_area_mn,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,core_area_am,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,core_area_md,False,4.0,2.0,2.0,2.0,area_md / shape_index_md / number_of_patches,0.77
+class,core_area_ra,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,core_area_sd,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,core_area_cv,False,1.0,2.0,3.0,4.0,number_of_patches,0.8
+class,core_area_index_mn,False,4.0,3.0,1.0,2.0,number_of_patches,1.0
+class,core_area_index_am,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,core_area_index_md,False,4.0,2.0,2.0,2.0,area_md / shape_index_md / number_of_patches,0.77
+class,core_area_index_ra,False,3.0,4.0,2.0,1.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+class,core_area_index_sd,False,4.0,3.0,1.0,2.0,number_of_patches,1.0
+class,core_area_index_cv,False,1.0,2.0,4.0,3.0,number_of_patches,1.0
+class,disjunct_core_area_mn,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,disjunct_core_area_am,False,1.0,2.0,4.0,3.0,number_of_patches,1.0
+class,disjunct_core_area_md,False,4.0,2.0,1.0,3.0,area_md,1.0
+class,disjunct_core_area_ra,False,1.0,2.0,4.0,3.0,number_of_patches,1.0
+class,disjunct_core_area_sd,False,1.0,2.0,4.0,3.0,number_of_patches,1.0
+class,disjunct_core_area_cv,False,1.0,2.0,4.0,3.0,number_of_patches,1.0
+class,euclidean_nearest_neighbor_mn,False,3.0,4.0,1.0,2.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,euclidean_nearest_neighbor_am,False,3.0,4.0,1.0,2.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+class,euclidean_nearest_neighbor_md,True,3.0,4.0,1.0,2.0,proportion_of_landscape / largest_patch_index,1.0
+class,euclidean_nearest_neighbor_ra,False,2.0,4.0,1.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+class,euclidean_nearest_neighbor_sd,False,2.0,4.0,1.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+class,euclidean_nearest_neighbor_cv,False,1.0,4.0,2.0,3.0,shape_index_md,0.8
+landscape,contagion,False,3.0,4.0,2.0,1.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+landscape,landscape_shape_index,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+landscape,entropy,False,2.0,1.0,3.0,4.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+landscape,shannon_diversity_index,False,2.0,1.0,3.0,4.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+landscape,joint_entropy,False,2.0,1.0,3.0,4.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,0.8
+landscape,conditional_entropy,False,2.0,1.0,4.0,3.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
+landscape,mutual_information,False,3.0,1.0,2.0,4.0,shape_index_md,0.8
+landscape,relative_mutual_information,False,3.0,4.0,1.0,2.0,euclidean_nearest_neighbor_md / proportion_of_landscape / largest_patch_index,1.0
