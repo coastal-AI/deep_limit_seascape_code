@@ -29,10 +29,7 @@ Site columns: `site` = geodatabase name (YYYYMMDD_NAME_AUV), `site_id` = paper n
 | `landscape_patch_cumulative.csv` | 6 | Patches ranked by area with cumulative % of seagrass area; `reaches_90_percent` marks the patch at which 90% is reached | figure (notebook 8), results text (patches holding 90%) |
 | `landscape_class_values.csv` | 6 | The six selected habitat-level metrics (AREA_MD, SHAPE_MD, ENN_MD, PLAND, LPI, NP), one row per site | bar plots and optional supplementary table (notebook 8) |
 | `landscape_class_ratios.csv` | 6 | Ratios of the six metrics for the four design contrasts (impacted/control within limit type, sharp/shaded within pressure status) | results text (fold changes) |
+| `landscape_pca_variance.csv` | 6 | Explained and cumulative variance of PC1-PC3 | PCA figure axis labels and results text (notebook 8) |
+| `landscape_pca_scores.csv` | 6 | Site scores on PC1-PC3 (PC1 positive at sharp sites, PC2 positive at control sites) | PCA figure (notebook 8) |
+| `landscape_pca_loadings.csv` | 6 | Correlation of each of the six metrics with PC1-PC3 | PCA and loadings figures (notebook 8), results text |
 | `landscape_patch_pairwise.csv` | 6 | Six site pairs per metric: Dunn's p (Bonferroni), rank-biserial r with Bonferroni-adjusted bootstrap interval; method settings as columns | supplementary table (notebook 8), results text |
-
-To be added (notebook 6, part 5): PCA.
-
-Old tables from the previous analysis (v3), to be removed when notebook 6 is complete:
-`pairwise_patch_comparisons.csv`, `pca_loadings_correlation.csv`, `pca_supplementary_correlations.csv`,
-`table_dunn_full.tex`, `table_dunn_significant.tex`.
