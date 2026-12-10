@@ -14,7 +14,12 @@ Site columns: `site` = geodatabase name (YYYYMMDD_NAME_AUV), `site_id` = paper n
 | Table | Notebook | Content | Used in |
 |---|---|---|---|
 | `map_sieving_summary.csv` | 3 | Posidonia area before and after the 10-cell sieve, per site and model | methods sentence (sieving effect) |
-| `map_accuracy.csv` | 4 | Design-based accuracy and error-adjusted Posidonia proportion and area (Olofsson et al. 2014) per site, model and domain (mosaic, landscape500, landscape50) | paper accuracy table and text (notebook 8); input to notebook 7 |
+| `map_accuracy_area.csv` | 4 | Design-based accuracy and error-adjusted Posidonia proportion and area (Olofsson et al. 2014) per site, model and domain (mosaic, landscape500, landscape50) | paper accuracy table and text (notebook 8); input to notebook 7 |
+| `map_diver_cover.csv` | 7 | Diver cover (mean, SD and SE of the 10 quadrats) and map cover (adjusted with SE, and mapped) as Posidonia proportions, one row per transect (12) | AUV vs diver figure (notebook 8) |
+| `map_diver_correlation.csv` | 7 | Spearman rho and p between diver and adjusted map cover, for transects (n = 12) and site means (n = 4, consistency check: cite rho only) | results text; figure caption |
+| `map_diver_odr.csv` | 7 | ODR fits (both SEs) of the Michaelis-Menten (M, K) and power (c, b) curves, with chi2, chi2/df, AIC and delta AIC | AUV vs diver figure (ODR curves); results text (plateau vs no plateau) |
+| `map_diver_bayes_parameters.csv` | 7 | Bayesian measurement-error Michaelis-Menten: M, K, sigma_e and sigma_site for 2 models (with/without site effect) x 3 prior sets, with R-hat, ESS, divergences; priors and sampling settings as columns | results text; supplementary table (prior sensitivity) |
+| `map_diver_bayes_curve.csv` | 7 | Bayesian Michaelis-Menten common-curve band and prediction band (median and 95%) over diver cover, default priors, both models | AUV vs diver figure (notebook 8) |
 
 ## Landscape
 
