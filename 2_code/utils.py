@@ -78,9 +78,10 @@ map_colors = ['yellow', 'green']
 # Pressure status colours (Okabe-Ito palette, colour-blind safe)
 impact_control_colors = {'C': '#009E73', 'I': '#D55E00'}
 
-# Limit type: markers (PCA) and hatches (bar plots)
+# Limit type: markers (PCA), hatches (bar plots) and line styles (line plots)
 limit_markers = {'SHADED': 'o', 'SHARP': 'D'}
 limit_hatches = {'SHADED': '...', 'SHARP': '///'}
+limit_linestyles = {'SHADED': '--', 'SHARP': '-'}
 
 # Supplementary variables in the PCA
 supplementary_colors = {'Depth': '#0072B2', 'SEAGRAPI': '#E69F00', 'POSI': '#CC79A7'}

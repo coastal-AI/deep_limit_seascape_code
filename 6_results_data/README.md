@@ -26,9 +26,10 @@ Site columns: `site` = geodatabase name (YYYYMMDD_NAME_AUV), `site_id` = paper n
 | `landscape_patch_correlations.csv` | 6 | Spearman correlations among the patch metrics, per site (metric selection) | supplementary figure (notebook 8) |
 | `landscape_patch_summary.csv` | 6 | n, median, IQR, skewness and Shapiro-Wilk test of AREA, SHAPE and ENN per site | supplementary table (notebook 8) |
 | `landscape_patch_tests.csv` | 6 | Levene and Kruskal-Wallis tests per metric | supplementary table (notebook 8) |
+| `landscape_patch_cumulative.csv` | 6 | Patches ranked by area with cumulative % of seagrass area; `reaches_90_percent` marks the patch at which 90% is reached | figure (notebook 8), results text (patches holding 90%) |
 | `landscape_patch_pairwise.csv` | 6 | Six site pairs per metric: Dunn's p (Bonferroni), rank-biserial r with Bonferroni-adjusted bootstrap interval; method settings as columns | supplementary table (notebook 8), results text |
 
-To be added (notebook 6, parts 3-5): cumulative area, habitat-level values and ratios, PCA.
+To be added (notebook 6, parts 4-5): habitat-level values and ratios, PCA.
 
 Old tables from the previous analysis (v3), to be removed when notebook 6 is complete:
 `pairwise_patch_comparisons.csv`, `pca_loadings_correlation.csv`, `pca_supplementary_correlations.csv`,
