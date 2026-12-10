@@ -4,12 +4,12 @@ Load at the top of each notebook with: from utils import *
 """
 
 # Folders (relative to 2_code, where the notebooks are run)
-data_dir = '../1_data'
-models_dir = '../3_models'
-runs_dir = '../4_runs'
-maps_dir = '../5_maps'
-tables_dir = '../6_tables'
-figures_dir = '../7_figures'
+data_dir = '../1_input_data'
+models_dir = '../3_model_weights'
+runs_dir = '../4_model_runs'
+maps_dir = '../5_results_maps'
+results_dir = '../6_results_data'
+figures_tables_dir = '../7_figures_tables'
 
 # Sites (geodatabase IDs)
 sites = [

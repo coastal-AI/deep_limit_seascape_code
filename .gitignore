@@ -1,7 +1,7 @@
 # Archived on Zenodo, not in Git
-1_data/
-3_models/
-5_maps/
+1_input_data/
+3_model_weights/
+5_results_maps/
 
 # Kept locally only
 0_old/
