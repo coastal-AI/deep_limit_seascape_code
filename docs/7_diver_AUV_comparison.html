@@ -2821,7 +2821,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </section>
 <section id="fit-and-compare" class="level2">
 <h2 class="anchored" data-anchor-id="fit-and-compare">2.2 Fit and compare</h2>
-<p>All curves with a plateau give a similar plateau, because the upper end of every curve is fixed by the VI transects, the only ones above 7% diver cover.</p>
+<p>All curves with a plateau give a similar plateau (M), because the upper end of every curve is fixed by the VI transects, the only ones above 7% diver cover.</p>
 <div id="86129ddc" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
@@ -3009,7 +3009,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <li><strong>A plateau is needed.</strong> Linear curves fit badly, and curves without a ceiling fit clearly worse than curves with a plateau (ΔAIC well above 4). Map cover is a proportion, so it must level off; the question is where.</li>
 <li><strong>The data cannot choose among curves with a plateau.</strong> All five are within ΔAIC ≈ 2 of each other and give a similar plateau, so the choice does not change the answer.</li>
 <li><strong>The 3-parameter (sigmoid) curves are not preferred.</strong> Their small gain comes from a steep step at about 2% diver cover, built from the difference between AL and TA (similar diver cover, very different map cover): a difference between sites, which the Bayesian site effect accounts for, not a feature of the curve. The asymptotic curve also predicts negative map cover at zero diver cover, which is impossible.</li>
-<li><strong>Linear then flat is not preferred.</strong> Its sharp corner falls in the 7–17% gap with no transects, so its position is not supported by data.</li>
+<li><strong>Linear then flat is not preferred.</strong> Its sharp corner, at about 5% diver cover, is an idealisation of a gradual change; it gives the same plateau, and its breakpoint supports the reading that map cover changes little above about 5% diver cover.</li>
 <li><strong>Michaelis–Menten among the 2-parameter saturating curves.</strong> It ties with the negative exponential, but it is the standard saturating curve in ecology (Monod, Holling type II), passes through zero, and its parameters read directly: M is the plateau and K the diver cover at which map cover reaches half of M.</li>
 </ul>
 </section>
@@ -3405,7 +3405,7 @@ Sampling 4 chains for 4_000 tune and 4_000 draw iterations (16_000 + 16_000 draw
 <span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>bayes_curve.to_csv(os.path.join(results_dir, <span class="st">&#39;map_diver_bayes_curve.csv&#39;</span>), index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="cell-25" class="cell" data-execution_count="13">
+<div id="a9e0db77" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> gaussian_kde</span>
@@ -3470,7 +3470,7 @@ Sampling 4 chains for 4_000 tune and 4_000 draw iterations (16_000 + 16_000 draw
 <section id="no-site-effect" class="level3">
 <h3 class="anchored" data-anchor-id="no-site-effect">No site effect</h3>
 <p>The 12 transects are treated as independent: each sits off the common curve only through its own transect deviation. The three VI transects therefore count as three separate confirmations of the plateau, and both bands are narrow. Shown for comparison; it understates the uncertainty, because transects of the same site are not independent.</p>
-<div id="cell-27" class="cell" data-execution_count="14">
+<div id="86997b0b" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>plot_bayes_figure(<span class="st">&#39;no_site_effect&#39;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
