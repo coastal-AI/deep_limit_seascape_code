@@ -109,3 +109,46 @@ limit_linestyles = {'SHADED': '--', 'SHARP': '-'}
 
 # Supplementary variables in the PCA
 supplementary_colors = {'Depth': '#0072B2', 'SEAGRAPI': '#E69F00', 'POSI': '#CC79A7'}
+
+# Landscape metrics used in the paper (abbreviations as in FRAGSTATS)
+patch_metrics_used = ['AREA', 'SHAPE', 'ENN']
+habitat_metrics_used = ['AREA_MD', 'SHAPE_MD', 'ENN_MD', 'PLAND', 'LPI', 'NP']
+
+# Metric full name
+metric_name_map = {
+    'AREA': 'Patch area',
+    'SHAPE': 'Shape index',
+    'ENN': 'Euclidean nearest-neighbour distance',
+    'AREA_MD': 'Median patch area',
+    'SHAPE_MD': 'Median shape index',
+    'ENN_MD': 'Median Euclidean nearest-neighbour distance',
+    'PLAND': 'Proportion of landscape',
+    'LPI': 'Largest patch index',
+    'NP': 'Number of patches'
+}
+
+# Metric units (LaTeX and matplotlib mathtext)
+metric_unit_map = {
+    'AREA': 'm$^{2}$',
+    'SHAPE': '–',
+    'ENN': 'm',
+    'AREA_MD': 'm$^{2}$',
+    'SHAPE_MD': '–',
+    'ENN_MD': 'm',
+    'PLAND': '%',
+    'LPI': '%',
+    'NP': 'count'
+}
+
+# Metric description (what it measures)
+metric_description_map = {
+    'AREA': 'Patch size',
+    'SHAPE': 'Patch shape complexity',
+    'ENN': 'Patch isolation',
+    'AREA_MD': 'Median patch size',
+    'SHAPE_MD': 'Median patch shape complexity',
+    'ENN_MD': 'Median patch isolation',
+    'PLAND': 'Share of sampling area occupied by seagrass',
+    'LPI': 'Dominance of the largest patch',
+    'NP': 'Fragmentation'
+}

@@ -11,5 +11,6 @@ Names: label `fig:<name>` or `tab:<name>`; files `<name>.ext`, `<name>_A.ext` fo
 | `study_sites.jpg` | Study sites map, made in GIS (not by notebook 8) | fig:study_sites |
 | `study_sites_table.tex` | Site ID, name, latitude and longitude, depth, limit type and classification | tab:study_sites |
 | `cnn_overview_A.pdf`, `cnn_overview_B-F.png` | SDL-CNN training and inference panels, made outside the notebooks (not by notebook 8) | fig:cnn_overview |
+| `landscape_metrics_used_table.tex` | Landscape metrics used: name, abbreviation, units and description, grouped by level (from `utils.py`) | tab:landscape_metrics_used |
 
 Further figures and tables are added here as notebook 8 is rebuilt, one by one.
