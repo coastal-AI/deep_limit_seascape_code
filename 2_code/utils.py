@@ -51,6 +51,30 @@ depth_map = {
     '20230329_FRAILE_AUV': 24
 }
 
+# Site name used in the paper
+site_name_map = {
+    '20231018_ALICANTE_AUV': 'Alicante',
+    '20231017_TABARCA_AUV': 'Tabarca',
+    '20231031_VIRGEN_AUV': 'Virgen',
+    '20230329_FRAILE_AUV': 'Fraile'
+}
+
+# Site latitude (decimal degrees, WGS84)
+latitude_map = {
+    '20231018_ALICANTE_AUV': 38.33,
+    '20231017_TABARCA_AUV': 38.156,
+    '20231031_VIRGEN_AUV': 37.4221,
+    '20230329_FRAILE_AUV': 37.4165
+}
+
+# Site longitude (decimal degrees, WGS84; negative = west)
+longitude_map = {
+    '20231018_ALICANTE_AUV': -0.459,
+    '20231017_TABARCA_AUV': -0.468,
+    '20231031_VIRGEN_AUV': -1.499,
+    '20230329_FRAILE_AUV': -1.5346
+}
+
 # Seagrass Accumulated Pressure Index
 seagrapi_map = {
     '20231018_ALICANTE_AUV': 5,
