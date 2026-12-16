@@ -1,0 +1,26 @@
+\begin{tabular}{llllrlll}
+\toprule
+Site comparison & Reference & Compared & Metric & $p$ & Sig. & $r$ [interval] & Size \\
+\midrule
+Same limit type, different pressure & VI\_SHARP\_C & FR\_SHARP\_I & AREA & 0.002 & ** & $-0.28$ [$-0.45$, $-0.08$] & small \\
+ & VI\_SHARP\_C & FR\_SHARP\_I & SHAPE & 0.289 & ns & $-0.15$ [$-0.32$, $+0.03$] & small \\
+ & VI\_SHARP\_C & FR\_SHARP\_I & ENN & 1.000 & ns & $-0.10$ [$-0.28$, $+0.09$] & small \\
+ & TA\_SHADED\_C & AL\_SHADED\_I & AREA & 0.007 & ** & $-0.18$ [$-0.31$, $-0.04$] & small \\
+ & TA\_SHADED\_C & AL\_SHADED\_I & SHAPE & 0.040 & * & $-0.15$ [$-0.30$, $+0.00$] & small \\
+ & TA\_SHADED\_C & AL\_SHADED\_I & ENN & $4.4\times10^{-6}$ & *** & $+0.29$ [$+0.15$, $+0.43$] & small \\
+\midrule
+Same pressure status, different limit type & VI\_SHARP\_C & TA\_SHADED\_C & AREA & 0.003 & ** & $-0.24$ [$-0.40$, $-0.07$] & small \\
+ & VI\_SHARP\_C & TA\_SHADED\_C & SHAPE & 1.000 & ns & $-0.05$ [$-0.24$, $+0.15$] & negligible \\
+ & VI\_SHARP\_C & TA\_SHADED\_C & ENN & $6.5\times10^{-11}$ & *** & $-0.46$ [$-0.60$, $-0.31$] & medium \\
+ & FR\_SHARP\_I & AL\_SHADED\_I & AREA & 0.020 & * & $-0.17$ [$-0.31$, $-0.02$] & small \\
+ & FR\_SHARP\_I & AL\_SHADED\_I & SHAPE & 1.000 & ns & $-0.07$ [$-0.22$, $+0.08$] & negligible \\
+ & FR\_SHARP\_I & AL\_SHADED\_I & ENN & 0.428 & ns & $-0.11$ [$-0.27$, $+0.03$] & small \\
+\midrule
+Different limit type and pressure & VI\_SHARP\_C & AL\_SHADED\_I & AREA & $1.5\times10^{-9}$ & *** & $-0.42$ [$-0.55$, $-0.27$] & medium \\
+ & VI\_SHARP\_C & AL\_SHADED\_I & SHAPE & 0.011 & * & $-0.22$ [$-0.38$, $-0.05$] & small \\
+ & VI\_SHARP\_C & AL\_SHADED\_I & ENN & 0.017 & * & $-0.21$ [$-0.38$, $-0.03$] & small \\
+ & TA\_SHADED\_C & FR\_SHARP\_I & AREA & 1.000 & ns & $-0.01$ [$-0.18$, $+0.16$] & negligible \\
+ & TA\_SHADED\_C & FR\_SHARP\_I & SHAPE & 1.000 & ns & $-0.08$ [$-0.25$, $+0.07$] & negligible \\
+ & TA\_SHADED\_C & FR\_SHARP\_I & ENN & $2.5\times10^{-9}$ & *** & $+0.38$ [$+0.23$, $+0.52$] & medium \\
+\bottomrule
+\end{tabular}

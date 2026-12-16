@@ -75,6 +75,45 @@ longitude_map = {
     '20230329_FRAILE_AUV': -1.5346
 }
 
+# Photogrammetry, from the Metashape processing reports (1_input_data/{site}_0_report.pdf)
+n_images_map = {
+    '20231018_ALICANTE_AUV': 11737,
+    '20231017_TABARCA_AUV': 9966,
+    '20231031_VIRGEN_AUV': 8589,
+    '20230329_FRAILE_AUV': 4216
+}
+
+reprojection_error_map = {        # pix
+    '20231018_ALICANTE_AUV': 0.583,
+    '20231017_TABARCA_AUV': 0.511,
+    '20231031_VIRGEN_AUV': 0.667,
+    '20230329_FRAILE_AUV': 0.626
+}
+
+native_resolution_map = {         # mm/pix (ground resolution)
+    '20231018_ALICANTE_AUV': 2.31,
+    '20231017_TABARCA_AUV': 3.25,
+    '20231031_VIRGEN_AUV': 2.28,
+    '20230329_FRAILE_AUV': 2.38
+}
+
+# Deep-limit markers used as check points in Metashape (Table 4 of the reports)
+n_check_points_map = {
+    '20231018_ALICANTE_AUV': 3,
+    '20231017_TABARCA_AUV': 3,
+    '20231031_VIRGEN_AUV': 3,
+    '20230329_FRAILE_AUV': 6
+}
+
+# Horizontal RMSE between orthomosaic and surface-GNSS marker positions (cm):
+# 'XY error' of the check points in the Metashape reports (Table 4, Check points RMSE)
+rmse_h_map = {
+    '20231018_ALICANTE_AUV': 8.0,
+    '20231017_TABARCA_AUV': 4.3,
+    '20231031_VIRGEN_AUV': 16.3,
+    '20230329_FRAILE_AUV': 25.7
+}
+
 # Seagrass Accumulated Pressure Index
 seagrapi_map = {
     '20231018_ALICANTE_AUV': 5,
