@@ -24,5 +24,9 @@ Names: label `fig:<name>` or `tab:<name>`; files `<name>.ext`, `<name>_A.ext` fo
 | `habitat_barplots_A.png` to `habitat_barplots_F.png` | Habitat-level metrics per site as bars: AREA_MD, PLAND, LPI, SHAPE_MD, NP, ENN_MD (from `landscape_class_values.csv`) | fig:habitat_barplots (a)–(f) |
 | `curve_comparison_table.tex` | ODR fits of the eight candidate curves, grouped by family, with AIC differences (from `map_diver_odr.csv`) | tab:curve_comparison (supplement) |
 | `bayes_estimates_table.tex` | Bayesian Michaelis–Menten estimates with and without a site effect, medians and 95% intervals (from `map_diver_bayes_parameters.csv`) | tab:bayes_estimates (supplement) |
+| `landscape_patch_pairwise_table.tex` | Pairwise patch-level comparisons: Dunn p, significance, rank-biserial r with its Bonferroni-adjusted bootstrap interval, magnitude (from `landscape_patch_pairwise.csv`) | tab:dunn_posthoc (supplement) |
+| `pca_loadings_table.tex` | Loadings of the six habitat-level metrics on PC1–PC3 and variance explained (from `landscape_pca_loadings.csv` and `landscape_pca_variance.csv`) | tab:pca_loadings (supplement) |
+| `landscape_patch_summary_table.tex` | Patch-level metrics per site: n, median (Q1–Q3), skewness, Shapiro–Wilk (from `landscape_patch_summary.csv`) | tab:patch_summary (supplement) |
+| `landscape_patch_tests_table.tex` | Levene and Kruskal–Wallis tests per patch-level metric (from `landscape_patch_tests.csv`) | tab:patch_tests (supplement) |
 
 Further figures and tables are added here as notebook 8 is rebuilt, one by one.
