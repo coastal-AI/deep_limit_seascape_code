@@ -1,0 +1,36 @@
+# Environment for all notebooks and scripts in 2_code (tested on macOS arm64, Python 3.13).
+# Create it with:   conda env create -f environment.yml
+# Only the packages the code imports are listed; versions are those used for the paper.
+# Geospatial packages come from pip, whose wheels include their own GDAL and GEOS.
+# Notebook 1 also needs pygrts 1.4.1, which is not on PyPI and declares Python < 3.11 but runs on 3.13.
+# Install it after creating the environment:
+#   pip install --no-deps --ignore-requires-python git+https://github.com/jgrss/pygrts@421404851109c669bc101f573fec9f730fd6a3bd
+# Metashape (step 0) is a separate commercial program and is not installed here.
+name: deep_limit_seascape
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13.1
+  - pip
+  - ipykernel=7.2.0
+  - pymc=6.4.0
+  - pip:
+      - numpy==2.1.3
+      - pandas==2.2.3
+      - scipy==1.18.0
+      - matplotlib==3.10.8
+      - scikit-learn==1.6.1
+      - scikit-image==0.25.2
+      - arviz==1.3.0
+      - rasterio==1.4.3
+      - geopandas==1.0.1
+      - pyogrio==0.10.0
+      - shapely==2.0.7
+      - torch==2.9.1
+      - torchvision==0.24.1
+      - tqdm==4.67.1
+      - papermill==2.7.0
+      - pylandstats==3.0.3
+      - scikit-posthocs==0.11.2
+      - statsmodels==0.14.4   # needed by scikit-posthocs 0.11.2; 0.15 removed multipletests
+      - pypdfium2==5.15.2

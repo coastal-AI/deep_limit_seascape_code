@@ -32,4 +32,3 @@ Names: label `fig:<name>` or `tab:<name>`; files `<name>.ext`, `<name>_A.ext` fo
 | `landscape_patch_summary_table.tex` | Patch-level metrics per site: n, median (Q1–Q3), skewness, Shapiro–Wilk (from `landscape_patch_summary.csv`) | tab:patch_summary (supplement) |
 | `landscape_patch_tests_table.tex` | Levene and Kruskal–Wallis tests per patch-level metric (from `landscape_patch_tests.csv`) | tab:patch_tests (supplement) |
 
-Further figures and tables are added here as notebook 8 is rebuilt, one by one.

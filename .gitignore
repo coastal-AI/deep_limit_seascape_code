@@ -1,7 +1,10 @@
-# Archived on Zenodo, not in Git
-1_input_data/
-3_model_weights/
-5_results_maps/
+# Archived on Zenodo, not in Git (only the README of each folder is tracked)
+1_input_data/*
+!1_input_data/README.md
+3_model_weights/*
+!3_model_weights/README.md
+5_results_maps/*
+!5_results_maps/README.md
 
 # Kept locally only
 0_old/

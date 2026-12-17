@@ -1,13 +1,13 @@
 # Results data (CSV)
 
 Rules:
-- Notebooks 1-7 write data only: maps in `5_results_maps`, CSV tables here, new geojsons in `1_input_data`.
-- Notebook 8 makes every figure and LaTeX table (in `7_figures_tables`) from these files; no number is typed by hand.
+- Notebooks 1-7 write data only: maps in `5_results_maps`, CSV tables here, geojsons in `1_input_data`.
+- Notebook 8 makes every figure and LaTeX table (in `7_figures_tables`) from these files.
 - Every CSV here has a stated use below: a figure or table, a sentence in the paper, the input to a later notebook, or a record.
 - Method settings that a caption mentions are saved as columns of the CSV (e.g. `interval_level`), so captions always match the analysis.
 
 Names follow `part_level_content`: `map_` for the map part of the paper, `landscape_` for the landscape part.
-Site columns: `site` = geodatabase name (YYYYMMDD_NAME_AUV), `site_id` = paper name (e.g. AL_SHADED_I).
+
 
 ## Map
 
