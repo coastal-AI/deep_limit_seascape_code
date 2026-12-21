@@ -22,7 +22,7 @@ AUV photogrammetry orthomosaics of four *P. oceanica* deep limits (two sharp and
 |---|---|---|---|
 | 0 | `0_metashape_*` | Photogrammetry in Agisoft Metashape (batch process, tie-point filtering) | orthomosaics |
 | 1 | `1_reference_sample` | 4,000 random points per site, 400 selected with GRTS; labelled afterwards by visual interpretation in QGIS | `1_input_data/{site}_3_validation*.geojson` |
-| 2 | `2_model_training_inference`, run with `2_run_full.py` and `2_run_loo.py` | Train the SDL-CNN and map every site: full model and leave-one-site-out models | `3_model_weights/`, `4_model_runs/`, `5_results_maps/{site}_{full,loo}_{prob,bin}.tif` |
+| 2 | `2_model_training_inference`, run with `2_run_full.py` and `2_run_loo.py` | Train the SDL-CNN and map every site: full model and leave-one-site-out models (`loo`; LOO in the paper) | `3_model_weights/`, `4_model_runs/`, `5_results_maps/{site}_{full,loo}_{prob,bin}.tif` |
 | 3 | `3_postprocessing` | Sieve patches under 10 cells; clip to the 500 m² area for landscape analysis | `5_results_maps/*_sieved*.tif`, `map_sieving_summary.csv` |
 | 4 | `4_map_accuracy_assessment` | Area-weighted accuracy and area estimates (Olofsson et al. 2014); model uncertainty (entropy) | `map_accuracy_area.csv`, `map_reference_agreement.csv`, `{site}_full_entropy.tif` |
 | 5 | `5_landscape_metrics` | Patch, habitat and landscape-level metrics (pylandstats) | `landscape_{patch,habitat,landscape}_metrics.csv` |
