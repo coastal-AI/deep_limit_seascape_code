@@ -2,16 +2,13 @@
 \toprule
 Curve & $y$ & Parameters (estimate $\pm$ SE) & $\chi^{2}$/df & $\Delta$AIC \\
 \midrule
-\multicolumn{5}{l}{\textit{Linear}} \\
+\multicolumn{5}{l}{\textit{Unbounded}} \\
 \quad Line with intercept & $a + bx$ & $a = 0.18 \pm 0.10$, $b = 5.02 \pm 1.86$ & 14.03 & 120.6 \\
-\addlinespace \multicolumn{5}{l}{\textit{Concave, unbounded}} \\
 \quad Power & $cx^{b}$ & $c = 0.82 \pm 0.07$, $b = 0.13 \pm 0.04$ & 2.90 & 9.2 \\
 \quad Semi-log & $a + b\ln x$ & $a = 0.80 \pm 0.05$, $b = 0.081 \pm 0.021$ & 2.73 & 7.6 \\
 \addlinespace \multicolumn{5}{l}{\textit{Saturating}} \\
 \quad Michaelis--Menten & $Mx/(K + x)$ & $M = 0.71 \pm 0.03$, $K = 0.012 \pm 0.004$ & 2.20 & 2.3 \\
 \quad Negative exponential & $M(1 - e^{-kx})$ & $M = 0.67 \pm 0.02$, $k = 41.9 \pm 8.4$ & 2.14 & 1.7 \\
-\quad Linear then flat & $\min(bx, M)$ & $b = 14.5 \pm 2.5$, $M = 0.67 \pm 0.02$ & 2.12 & 1.5 \\
-\addlinespace \multicolumn{5}{l}{\textit{Sigmoid}} \\
 \quad Hill & $Mx^{h}/(K^{h} + x^{h})$ & $M = 0.67 \pm 0.02$, $K = 0.021 \pm 0.006$, $h = 2.42 \pm 1.14$ & 1.97 & 0.0 \\
 \quad Asymptotic with intercept & $M - (M - a)e^{-kx}$ & $M = 0.67 \pm 0.02$, $a = -0.61 \pm 0.93$, $k = 62.3 \pm 27.1$ & 2.01 & 0.3 \\
 \bottomrule

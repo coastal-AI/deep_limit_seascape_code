@@ -187,7 +187,7 @@ metric_description_map = {
     'AREA_MD': 'Median patch size',
     'SHAPE_MD': 'Median patch shape complexity',
     'ENN_MD': 'Median patch isolation',
-    'PLAND': 'Share of the 500 m² limit area occupied by seagrass',
+    'PLAND': 'Share of the 500 m² limit region occupied by seagrass',
     'LPI': 'Dominance of the largest patch',
     'NP': 'Fragmentation'
 }
