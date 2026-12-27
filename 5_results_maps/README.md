@@ -1,6 +1,6 @@
 # Result maps
 
-Not stored in Git. Download from Zenodo (DOI: 10.5281/zenodo.XXXXXXX) and place the files in this folder, or make them again with notebooks 2-4.
+Not stored in Git. Download from Zenodo (DOI: 10.5281/zenodo.25699920) and place the files in this folder, or make them again with notebooks 2-4.
 
 One set per site and model (`{model}` = `full` or `loo`), at 16.25 mm/pixel, EPSG:25830:
 
