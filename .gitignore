@@ -15,3 +15,6 @@
 .venv
 __pycache__/
 .claude/
+
+# Zenodo upload: script, zips, record README and deposition.json stay local
+zenodo/
