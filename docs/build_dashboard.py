@@ -490,9 +490,9 @@ function orthoLayer(siteId) {
   const pnoa = L.tileLayer('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&version=1.0.0&layer=OI.OrthoimageCoverage&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}',
     {maxNativeZoom: 19, maxZoom: 27, attribution: 'PNOA CC BY 4.0 <a href="https://www.scne.es">scne.es</a>'});
   const eox = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg',
-    {maxNativeZoom: 17, maxZoom: 27, attribution: '<a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2024)'});
+    {maxNativeZoom: 17, maxZoom: 27, attribution: '<a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2024)'}).addTo(map);
   const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    {maxNativeZoom: 19, maxZoom: 27, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+    {maxNativeZoom: 19, maxZoom: 27, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
   const groups = {mosaic: L.layerGroup(), habitat: L.layerGroup(), patches: L.layerGroup(), limit: L.layerGroup(), regions: L.layerGroup(), transects: L.layerGroup(), markers: L.layerGroup()};
   const siteMarkers = L.layerGroup().addTo(map);
   const all = [];
@@ -518,7 +518,7 @@ function orthoLayer(siteId) {
   const overview = all.reduce((a, b) => a.extend(b), L.latLngBounds(all[0].getSouthWest(), all[0].getNorthEast()));
   map.fitBounds(overview, {padding: [40, 40]});
   map.on('zoomend', () => { const z = map.getZoom(); if (z >= 19) map.removeLayer(siteMarkers); else siteMarkers.addTo(map); });
-  L.control.layers({'OpenStreetMap': osm, 'Aerial orthophoto (PNOA, IGN)': pnoa, 'Satellite (Sentinel-2 cloudless, EOX)': eox}, {'Orthomosaic': groups.mosaic, 'Habitat map': groups.habitat, 'Patches in the 500 m² limit region': groups.patches, '500 m² limit region': groups.limit,
+  L.control.layers({'Satellite (Sentinel-2 cloudless, EOX)': eox, 'Aerial orthophoto (PNOA, IGN)': pnoa, 'OpenStreetMap': osm}, {'Orthomosaic': groups.mosaic, 'Habitat map': groups.habitat, 'Patches in the 500 m² limit region': groups.patches, '500 m² limit region': groups.limit,
     '50 m² transect regions': groups.regions, 'Diver transects': groups.transects, 'Deep-limit markers': groups.markers}, {collapsed: false}).addTo(map);
   L.control.scale({imperial: false}).addTo(map);
   const legend = L.control({position: 'bottomright'});
