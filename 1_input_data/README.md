@@ -1,6 +1,6 @@
 # Input data
 
-Not stored in Git. Download from Zenodo (DOI: 10.5281/zenodo.25699920) and place the files in this folder.
+Not stored in Git. Download from Zenodo (DOI: 10.5281/zenodo.25699919) and place the files in this folder.
 
 One set of files per site (`{site}` = `20231018_ALICANTE_AUV`, `20231017_TABARCA_AUV`, `20231031_VIRGEN_AUV`, `20230329_FRAILE_AUV`), all in ETRS89 / UTM zone 30N (EPSG:25830):
 

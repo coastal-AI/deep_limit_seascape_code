@@ -1,6 +1,6 @@
 # Model weights
 
-Not stored in Git. Download from Zenodo (DOI: 10.5281/zenodo.25699920) and place the files in this folder, or train them again with notebook 2 (`2_code/2_run_full.py` and `2_code/2_run_loo.py`; a GPU is recommended).
+Not stored in Git. Download from Zenodo (DOI: 10.5281/zenodo.25699919) and place the files in this folder, or train them again with notebook 2 (`2_code/2_run_full.py` and `2_code/2_run_loo.py`; a GPU is recommended).
 
 | File | Content |
 |---|---|

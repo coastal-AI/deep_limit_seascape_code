@@ -43,7 +43,7 @@ The Seagrass Deep Limit CNN is a ResNet-18, pretrained and with its last layer a
 
 ## Reproducing the results
 
-1. Download the data from Zenodo (DOI: 10.5281/zenodo.25699920) and place them in the repository root, so that `1_input_data/`, `3_model_weights/` and `5_results_maps/` are filled (see the README in each folder).
+1. Download the data from Zenodo (DOI: 10.5281/zenodo.25699919) and place them in the repository root, so that `1_input_data/`, `3_model_weights/` and `5_results_maps/` are filled (see the README in each folder).
 2. Create the environment (below).
 3. Run notebooks 3-8 in order from `2_code/` to reproduce every result, figure and table from the stored maps and weights. Retraining and remapping with the SDL-CNN (step 2) is optional and best done on a GPU: `python 2_run_full.py` and `python 2_run_loo.py`.
 
