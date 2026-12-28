@@ -61,7 +61,7 @@ The last line installs pygrts 1.4.1, used only by notebook 1. It is not on PyPI 
 
 ## Citation
 
-If you use this code, please cite the paper and the archived code (Zenodo, DOI: 10.5281/zenodo.YYYYYYY).
+If you use this code or data, please cite the paper and the Zenodo record (DOI: 10.5281/zenodo.25699919), which archives the data, model weights, maps and code.
 
 ## License
 
