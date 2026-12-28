@@ -7,6 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/dist/pmtiles.js"></script>
 <style>
   :root { --surface:#ffffff; --surface-2:#f6f7f8; --text:#191919; --text-2:#666666; --rule:#e3e5e8;
           --control:#00b894; --impacted:#f47230; --neutral:#9aa0a6; }
@@ -326,6 +327,15 @@ pc.addEventListener('click', e => { const b = e.target.closest('button'); if (!b
 
 drawAcc(); drawArea(); drawMetric(); drawRain();
 
+// orthomosaic tiles (one PMTiles file per site, zoom 16-25, 3.7 mm per pixel at zoom 25), shared by all maps
+const ARCHIVES = {};
+function orthoLayer(siteId) {
+  ARCHIVES[siteId] = ARCHIVES[siteId] || new pmtiles.PMTiles(`assets/${siteId}_mosaic.pmtiles`);
+  const layer = pmtiles.leafletRasterLayer(ARCHIVES[siteId], {minNativeZoom: 16, maxNativeZoom: 25, maxZoom: 27, zIndex: 2,
+                                                           bounds: L.latLngBounds(SITES[siteId].mosaic_bounds)});
+  return layer;
+}
+
 // one small map per 500 m2 limit region: orthomosaic, habitat map and patches, each toggleable
 (function () {
   const holder = document.getElementById('limitMaps');
@@ -335,8 +345,8 @@ drawAcc(); drawArea(); drawMetric(); drawRain();
     card.innerHTML = `<h3><span style="color:${C[status(s)]}">${mark}</span> ${s}</h3><div class="minimap" id="mini_${s}"></div>`;
     holder.appendChild(card);
     const site = SITES[s];
-    const m = L.map(`mini_${s}`, {zoomSnap: 0.25, maxZoom: 25, attributionControl: false, scrollWheelZoom: false});
-    const ortho = L.imageOverlay(`assets/${s}_mosaic.webp`, site.mosaic_bounds).addTo(m);
+    const m = L.map(`mini_${s}`, {zoomSnap: 0.25, maxZoom: 27, attributionControl: false, scrollWheelZoom: false});
+    const ortho = orthoLayer(s).addTo(m);
     const habitat = L.imageOverlay(`assets/${s}_map.png`, site.map_bounds);
     const patchLayer = L.imageOverlay(`assets/${s}_patches.png`, site.patch_bounds).addTo(m);
     const outline = L.geoJSON(site.limit500, {style: {color: '#ffffff', weight: 2, fill: false, dashArray: '5 4'}}).addTo(m);
@@ -350,15 +360,20 @@ drawAcc(); drawArea(); drawMetric(); drawRain();
 
 // study-site map
 (function () {
-  const map = L.map('map', {zoomSnap: 0.25, maxZoom: 24});
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    {maxNativeZoom: 19, maxZoom: 24, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'}).addTo(map);
+  const map = L.map('map', {zoomSnap: 0.25, maxZoom: 27});
+  // open basemaps: PNOA aerial orthophotos (IGN, CC BY 4.0), Sentinel-2 cloudless (EOX, CC BY-NC-SA 4.0) and OpenStreetMap (ODbL)
+  const pnoa = L.tileLayer('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&version=1.0.0&layer=OI.OrthoimageCoverage&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}',
+    {maxNativeZoom: 19, maxZoom: 27, attribution: 'PNOA CC BY 4.0 <a href="https://www.scne.es">scne.es</a>'});
+  const eox = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg',
+    {maxNativeZoom: 17, maxZoom: 27, attribution: '<a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2024)'});
+  const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {maxNativeZoom: 19, maxZoom: 27, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
   const groups = {mosaic: L.layerGroup(), habitat: L.layerGroup(), patches: L.layerGroup(), limit: L.layerGroup(), regions: L.layerGroup(), transects: L.layerGroup(), markers: L.layerGroup()};
   const siteMarkers = L.layerGroup().addTo(map);
   const all = [];
   Object.values(SITES).forEach(s => {
     const color = C[status(s.site_id)];
-    L.imageOverlay(`assets/${s.site_id}_mosaic.webp`, s.mosaic_bounds).addTo(groups.mosaic);
+    orthoLayer(s.site_id).addTo(groups.mosaic);
     L.imageOverlay(`assets/${s.site_id}_map.png`, s.map_bounds).addTo(groups.habitat);
     L.imageOverlay(`assets/${s.site_id}_patches.png`, s.patch_bounds).addTo(groups.patches);
     L.geoJSON(s.limit500, {style: {color: '#ffffff', weight: 2.5, fill: false, dashArray: '6 4'}}).bindTooltip(`${s.site_id}: 500 m² limit region`).addTo(groups.limit);
@@ -378,7 +393,7 @@ drawAcc(); drawArea(); drawMetric(); drawRain();
   const overview = all.reduce((a, b) => a.extend(b), L.latLngBounds(all[0].getSouthWest(), all[0].getNorthEast()));
   map.fitBounds(overview, {padding: [40, 40]});
   map.on('zoomend', () => { const z = map.getZoom(); if (z >= 19) map.removeLayer(siteMarkers); else siteMarkers.addTo(map); });
-  L.control.layers(null, {'Orthomosaic': groups.mosaic, 'Habitat map': groups.habitat, 'Patches in the 500 m² limit region': groups.patches, '500 m² limit region': groups.limit,
+  L.control.layers({'OpenStreetMap': osm, 'Aerial orthophoto (PNOA, IGN)': pnoa, 'Satellite (Sentinel-2 cloudless, EOX)': eox}, {'Orthomosaic': groups.mosaic, 'Habitat map': groups.habitat, 'Patches in the 500 m² limit region': groups.patches, '500 m² limit region': groups.limit,
     '50 m² transect regions': groups.regions, 'Diver transects': groups.transects, 'Deep-limit markers': groups.markers}, {collapsed: false}).addTo(map);
   L.control.scale({imperial: false}).addTo(map);
   const legend = L.control({position: 'bottomright'});

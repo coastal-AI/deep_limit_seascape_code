@@ -1,6 +1,6 @@
 # Fine-scale mapping of *Posidonia oceanica* deep limits
 
-Code for the paper *Fine-scale mapping of* Posidonia oceanica *deep limit: landscape configuration as a potential indicator of ecological status* (García-González et al., in prep.).
+Code for the paper *Fine-scale mapping of* Posidonia oceanica *deep limits: new approaches for monitoring and assessing meadow status* (García-González et al., in prep.).
 
 AUV photogrammetry orthomosaics of four *P. oceanica* deep limits (two sharp and two shaded; one control and one impacted site of each type) are classified with a convolutional neural network (SDL-CNN), assessed for accuracy against a spatially balanced reference sample, compared with diver cover, and described with landscape metrics at the patch and habitat levels.
 
@@ -15,6 +15,7 @@ AUV photogrammetry orthomosaics of four *P. oceanica* deep limits (two sharp and
 | `5_results_maps/` | Probability, binary, sieved, 500 m² and entropy maps | No, on Zenodo (see its README) |
 | `6_results_data/` | CSV results of notebooks 3-7 (see its README) | Yes |
 | `7_figures_tables/` | Every figure and LaTeX table of the paper, made by notebook 8 (see its README) | Yes |
+| `docs/` | Interactive results dashboard (GitHub Pages), built by `build_assets.py` and `build_dashboard.py` | Yes |
 
 ## Workflow
 
@@ -58,6 +59,10 @@ pip install --no-deps --ignore-requires-python git+https://github.com/jgrss/pygr
 ```
 
 The last line installs pygrts 1.4.1, used only by notebook 1. It is not on PyPI and declares Python < 3.11, but runs on 3.13. Metashape (step 0) is a separate commercial program.
+
+## Dashboard
+
+The results can be explored in an interactive dashboard: https://coastal-ai.github.io/deep_limit_seascape_code/
 
 ## Citation
 

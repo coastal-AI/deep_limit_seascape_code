@@ -1,15 +1,20 @@
 """Web assets for the dashboard: orthomosaics and habitat maps warped to Web Mercator, and site vectors in WGS84.
 
-Run from anywhere: python docs/build_assets.py  (all sites), python docs/build_assets.py patches  (patch layers only).
-Needs the orthomosaics and maps on disk (not in git), and rasterio, scipy and Pillow.
+Run from anywhere: python docs/build_assets.py  (all sites), or with one of: patches, tiles  (only that layer).
+Needs the orthomosaics and maps on disk (not in git), and rasterio, scipy, Pillow and pmtiles (pip install pmtiles).
 """
+import io
 import json
 import os
 import sys
 
 import colorsys
 
+import math
+
 import numpy as np
+from pmtiles.tile import Compression, TileType, zxy_to_tileid
+from pmtiles.writer import Writer
 import rasterio
 from rasterio.warp import reproject, calculate_default_transform
 from scipy import ndimage
@@ -22,7 +27,10 @@ from rasterio.warp import transform_bounds, transform_geom
 docs = os.path.dirname(os.path.abspath(__file__))
 repo = os.path.dirname(docs)
 out_dir = os.path.join(docs, 'assets')
-mosaic_res = 0.013          # m per pixel on the ground (about 4 x the native 3.25 mm)
+mercator_half = 20037508.342789244   # half the width of the Web Mercator world (m)
+tile_px = 256
+min_zoom, max_zoom = 16, 25          # zoom 25 is 3.7 mm per pixel on the ground at these latitudes (native 3.25 mm)
+chunk_tiles = 16                     # tiles read together, per side
 mercator_scale = 1.27       # Web Mercator metres per ground metre at about 38.3 N
 
 sites = {'20231031_VIRGEN_AUV': 'VI_SHARP_C', '20230329_FRAILE_AUV': 'FR_SHARP_I',
@@ -61,10 +69,8 @@ def build_site(site):
     mask_4326 = read_vector(site, '1_mask')
     mask_3857 = [transform_geom('EPSG:4326', 'EPSG:3857', f['geometry']) for f in mask_4326['features']]
 
-    rgb, transform, shape, bounds = warp_to_image(os.path.join(repo, '1_input_data', f'{site}_2_mosaic.tif'), mosaic_res, Resampling.average)
-    outside = geometry_mask(mask_3857, out_shape=shape, transform=transform)
-    alpha = np.where(outside, 0, 255).astype('uint8')
-    Image.fromarray(np.dstack([rgb[0], rgb[1], rgb[2], alpha])).save(os.path.join(out_dir, f'{site_id}_mosaic.webp'), quality=80, method=4)
+    with rasterio.open(os.path.join(repo, '1_input_data', f'{site}_2_mosaic.tif')) as src, WarpedVRT(src, crs='EPSG:3857') as vrt:
+        bounds = transform_bounds('EPSG:3857', 'EPSG:4326', *vrt.bounds)
 
     habitat, h_transform, h_shape, h_bounds = warp_to_image(os.path.join(repo, '5_results_maps', f'{site}_full_bin_sieved.tif'), 0.01625, Resampling.nearest)
     rgba = np.zeros(h_shape + (4,), dtype='uint8')
@@ -80,6 +86,67 @@ def build_site(site):
         json.dump(info, file, separators=(',', ':'))
     print(site_id, 'done', flush=True)
     return info
+
+
+def tile_range(bounds_3857, zoom):
+    """First and last tile column and row covering Web Mercator bounds at one zoom."""
+    left, bottom, right, top = bounds_3857
+    size = 2 * mercator_half / 2 ** zoom
+    columns = (math.floor((left + mercator_half) / size), math.floor((right + mercator_half) / size))
+    rows = (math.floor((mercator_half - top) / size), math.floor((mercator_half - bottom) / size))
+    result = (columns, rows, size)
+    return result
+
+
+def build_tiles(site):
+    """Orthomosaic as WebP tiles (zoom 16-25) in one PMTiles file, transparent outside the site mask."""
+    site_id = sites[site]
+    mask_3857 = [transform_geom('EPSG:25830', 'EPSG:3857', f['geometry'])
+                 for f in json.load(open(os.path.join(repo, '1_input_data', f'{site}_1_mask.geojson'), encoding='utf-8'))['features']]
+    tiles = {}
+    with rasterio.open(os.path.join(repo, '1_input_data', f'{site}_2_mosaic.tif')) as src:
+        with WarpedVRT(src, crs='EPSG:3857') as vrt:
+            bounds_3857 = vrt.bounds
+        for zoom in range(min_zoom, max_zoom + 1):
+            (x_first, x_last), (y_first, y_last), size = tile_range(bounds_3857, zoom)
+            for chunk_y in range(y_first, y_last + 1, chunk_tiles):
+                for chunk_x in range(x_first, x_last + 1, chunk_tiles):
+                    n_x = min(chunk_tiles, x_last + 1 - chunk_x)
+                    n_y = min(chunk_tiles, y_last + 1 - chunk_y)
+                    left = chunk_x * size - mercator_half
+                    top = mercator_half - chunk_y * size
+                    transform = rasterio.Affine(size / tile_px, 0, left, 0, -size / tile_px, top)
+                    width, height = n_x * tile_px, n_y * tile_px
+                    alpha = np.where(geometry_mask(mask_3857, out_shape=(height, width), transform=transform), 0, 255).astype('uint8')
+                    if not alpha.any():
+                        continue
+                    with WarpedVRT(src, crs='EPSG:3857', transform=transform, width=width, height=height,
+                                   resampling=Resampling.average) as chunk_vrt:
+                        rgb = chunk_vrt.read()
+                    rgba = np.dstack([rgb[0], rgb[1], rgb[2], alpha])
+                    for i in range(n_y):
+                        for j in range(n_x):
+                            tile = rgba[i * tile_px:(i + 1) * tile_px, j * tile_px:(j + 1) * tile_px]
+                            if not tile[:, :, 3].any():
+                                continue
+                            buffer = io.BytesIO()
+                            Image.fromarray(tile).save(buffer, 'WEBP', quality=80, method=4)
+                            tiles[zxy_to_tileid(zoom, chunk_x + j, chunk_y + i)] = buffer.getvalue()
+            print(site_id, 'zoom', zoom, len(tiles), 'tiles so far', flush=True)
+    west, south, east, north = transform_bounds('EPSG:3857', 'EPSG:4326', *bounds_3857)
+    path = os.path.join(out_dir, f'{site_id}_mosaic.pmtiles')
+    with open(path, 'wb') as file:
+        writer = Writer(file)
+        for tile_id in sorted(tiles):
+            writer.write_tile(tile_id, tiles[tile_id])
+        header = {'tile_type': TileType.WEBP, 'tile_compression': Compression.NONE,
+                  'min_lon_e7': int(west * 1e7), 'min_lat_e7': int(south * 1e7),
+                  'max_lon_e7': int(east * 1e7), 'max_lat_e7': int(north * 1e7),
+                  'center_zoom': 20, 'center_lon_e7': int((west + east) / 2 * 1e7), 'center_lat_e7': int((south + north) / 2 * 1e7)}
+        writer.finalize(header, {'name': f'{site_id} orthomosaic', 'attribution': 'García-González et al.'})
+    n_tiles = len(tiles)
+    print(site_id, n_tiles, 'tiles,', round(os.path.getsize(path) / 1e6, 1), 'MB', flush=True)
+    return n_tiles
 
 
 def build_patches(site):
@@ -124,7 +191,11 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['patches']:
         for site in sites:
             build_patches(site)
+    elif sys.argv[1:2] == ['tiles']:
+        for site in (sys.argv[2:] or sites):
+            build_tiles(site)
     else:
         for site in (sys.argv[1:] or sites):
             build_site(site)
             build_patches(site)
+            build_tiles(site)
