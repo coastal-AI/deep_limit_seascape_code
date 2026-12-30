@@ -189,5 +189,5 @@ metric_description_map = {
     'ENN_MD': 'Median patch isolation',
     'PLAND': 'Share of the 500 m² limit region occupied by seagrass',
     'LPI': 'Dominance of the largest patch',
-    'NP': 'Fragmentation'
+    'NP': 'Patch abundance'
 }
